@@ -3,7 +3,7 @@
 ## Overview
 Plotting assignment of the course R-Intermediate (Ian Hussey, University of Bern, HS 2026). One good and one bad plot are created from the same data. The good plot follows the principles of chapter 17 of the course book and Saloni Dattani's guide to data visualization. The bad plot shows the same data in a deliberately misleading way.
 
-The data are IMDb user ratings of eight films and one sequel of each. They are taken from the `movies` dataset of the R package ggplot2movies (Wickham, 2015, version 0.0.1, GPL-3), which contains 58,788 films released up to 2005. The ratings are therefore not current IMDb ratings.
+The data are IMDb user ratings of nine films and one sequel of each. They are taken from the `movies` dataset of the R package ggplot2movies (Wickham, 2015, version 0.0.1, GPL-3), which contains 58,788 films released up to 2005. The ratings are therefore not current IMDb ratings.
 
 The steps to reproduce the results are described under *Reproducibility*.
 
@@ -43,6 +43,10 @@ psychdsish::validator(".")
 ```
 
 This lists each check as PASS, FAIL, or SKIP, with guidance on how to fix any failures. Use `psychdsish::validator(".", strict = TRUE)` to throw an error if any check fails, e.g., to fail a GitHub Actions job.
+
+## Use of AI
+
+I used Claude (Anthropic) to discuss ideas for the plots, to explain functions from the course book, and to help write and check the code and the texts. I made the decisions and checked all code and output.
 
 ## Reproducibility
 

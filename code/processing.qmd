@@ -44,7 +44,7 @@ library(readr) # for write_csv()
 
 # Films
 
-9 films and one infamous sequel of each are used. The sequels are chosen because they are known for their bad story-plots. The films are defined by title and year, because some titles occur more than once in "movies" (e.g., "Superman" four times). The titles are written exactly as in "movies", where a "The" at the start of a title is moved to the end (e.g., "Mask, The"). "story_flaw" describes the infamous story-plot element of each sequel and is used as a label in the good plot. The originals get NA.
+9 films and one infamous sequel of each are used. The sequels are chosen because they are known for their bad movie plots. The films are defined by title and year, because some titles occur more than once in "movies" (e.g., "Superman" four times). The titles are written exactly as in "movies", where a "The" at the start of a title is moved to the end (e.g., "Mask, The"). "story_flaw" describes the infamous movie plot element of each sequel and is used as a label in the plot. The originals get NA.
 
 ```{r}
 dat_films <- tribble(
@@ -72,7 +72,7 @@ dat_films <- tribble(
 
 # Ratings
 
-"rating" and "votes" of the 18 films are added from "movies" by title and year. As reference for the good plot, the median rating of all films with at least 1,000 votes is added as "rating_reference" (6.6, n = 4,515). Ratings based on few votes are unreliable, therefore films with fewer votes are not part of the reference.
+"rating" and "votes" of the 18 films are added from "movies" by title and year. As reference for the good plot, the median rating of all films with at least 1,000 votes is added as "rating_reference" (6.6, n = 4,515). Ratings based on very few votes are unreliable, and the median film in "movies" has only 30 votes. Therefore, only films with at least 1,000 votes are part of the reference.
 
 ```{r}
 # median rating of all films with at least 1,000 votes as reference for the good plot
@@ -178,7 +178,7 @@ There are two ways to document the variables in the processed data. Use whicheve
 psychdsish::write_dataset_description(
   project_root = "..",
   name = "Good plot, bad plot: IMDb ratings of films and their sequels",
-  description = "IMDb user ratings of eight films and one sequel of each, from the movies dataset of the R package ggplot2movies"
+  description = "IMDb user ratings of nine films and one sequel of each, from the movies dataset of the R package ggplot2movies"
 )
 ```
 

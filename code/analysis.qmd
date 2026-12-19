@@ -35,8 +35,94 @@ options(scipen = 999)
 
 # Dependencies
 ```{r}
-# packages and setup here
+library(readr) # for read_csv()
+library(dplyr) # for %>%, filter(), mutate(), select(), left_join()
+library(ggplot2) # for plotting
+library(stringr) # for str_c(), str_to_title()
+library(forcats) # for fct_reorder()
+library(tidyr) # for pivot_wider()
+library(janitor) # for round_half_up()
 ```
+
+# Load data
+
+The processed data is loaded from "data/processed".
+
+```{r}
+data_processed <- read_csv("../data/processed/study-sequels_stage-processed_data.csv")
+```
+
+# A good plot about bad plots
+
+```{r}
+#| fig-width: 8
+#| fig-height: 7
+
+# one label per film series: title and story flaw of the sequel
+dat_labels <- data_processed %>%
+  filter(film_type == "sequel") %>%
+  mutate(label_row = str_c(title, "\n(", story_flaw, ")")) %>%
+  # order of the rows: rating of the sequel
+  mutate(label_row = fct_reorder(label_row, rating)) %>%
+  select(franchise, label_row)
+
+dat_plot <- data_processed %>%
+  left_join(dat_labels, by = "franchise")
+
+# difference between sequel and original, per film series
+dat_difference <- data_processed %>%
+  select(franchise, film_type, rating) %>%
+  pivot_wider(names_from = film_type, values_from = rating) %>%
+  mutate(difference = round_half_up(sequel - original, 1),
+         midpoint = (original + sequel) / 2) %>%
+  left_join(dat_labels, by = "franchise")
+
+plot_good <- ggplot(data = dat_plot, aes(x = rating, y = label_row, group = franchise)) +
+  # reference line behind the lines and points
+  geom_vline(aes(xintercept = rating_reference), linetype = "dashed", color = "grey50") +
+  geom_line(color = "grey60", linewidth = 1) +
+  geom_point(aes(color = film_type), size = 3) +
+  annotate(geom = "text",
+           x = 6.75,
+           y = 1,
+           label = "Median of all films\nwith at least 1,000 votes",
+           hjust = 0) +
+  # labels for the two colors, in the top row only
+  geom_text(data = filter(dat_plot, franchise == "Rocky"),
+            aes(label = str_to_title(film_type), color = film_type),
+            vjust = -1.2) +
+   # difference above each line
+  geom_text(data = dat_difference,
+            aes(x = midpoint, label = difference),
+            vjust = -0.7) +
+  scale_color_manual(values = c(original = "#0072B2", sequel = "#D55E00")) +
+  # full IMDb rating scale
+  scale_x_continuous(breaks = 1:10) +
+  coord_cartesian(xlim = c(1, 10)) +
+  guides(color = "none") +
+  labs(title = "Infamous movie sequels with bad plots were rated\n2.1 to 5.6 points lower than their originals",
+       subtitle = "IMDb user ratings of 9 films and one sequel of each.\nRows are labeled with the sequel's title and its infamous plot element.",
+       caption = "Data: movies dataset of the R package ggplot2movies (films up to 2005)",
+       x = "IMDb user rating",
+       y = NULL) +
+  theme_classic() +
+  theme(axis.text.y = element_text(size = 10),
+        panel.grid.major.y = element_line(color = "grey90"))
+
+plot_good
+
+# save as png
+ggsave(plot = plot_good,
+       filename = "../data/outputs/plots/plot_good.png",
+       width = 8,
+       height = 7,
+       units = "in",
+       dpi = 300)
+```
+
+This is a good plot about bad movie plots. It answers one question: how much lower were sequels with bad plots rated than their originals? Each film series has its own row, so the difference is the distance between two points on one common axis. The axis shows the full IMDb scale from 1 to 10, so the differences are not exaggerated by a zoomed axis. The points are labeled directly instead of with a legend, the labels run horizontally, and the colors also work for people with color vision deficiency. The title states the result, the numbers above the lines show where it comes from, and the caption names the data source, so the plot also works on its own.
+
+The plot does not claim more than the data show. The sequels were chosen because of their bad movie plots, so the plot says nothing about sequels in general. The title and subtitle state this selection, and the median of all films with at least 1,000 votes is shown as a reference. No mean with a confidence interval is shown, because the films are not a random sample. Instead, all data points are shown.
 
 # Session info
 ```{r}
