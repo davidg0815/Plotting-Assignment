@@ -1,0 +1,19 @@
+franchise,film_type,title,year,story_flaw,rating,votes,rating_reference
+Jaws,original,Jaws,1975,NA,8.2,46978,6.6
+Jaws,sequel,Jaws: The Revenge,1987,a shark seeks revenge,2.6,5365,6.6
+RoboCop,original,RoboCop,1987,NA,7.1,15974,6.6
+RoboCop,sequel,RoboCop 3,1993,RoboCop gets a jetpack,3.2,4519,6.6
+Batman,original,Batman,1989,NA,7.4,35927,6.6
+Batman,sequel,Batman & Robin,1997,Bat credit card and ice puns,3.6,28457,6.6
+Highlander,original,Highlander,1986,NA,7.1,18146,6.6
+Highlander,sequel,Highlander II: The Quickening,1991,the immortals are suddenly aliens,3.4,9264,6.6
+Speed,original,Speed,1994,NA,7.1,32979,6.6
+Speed,sequel,Speed 2: Cruise Control,1997,Speed on a slow cruise ship,3.3,13268,6.6
+Superman,original,Superman,1978,NA,7.1,17327,6.6
+Superman,sequel,Superman IV: The Quest for Peace,1987,villain grown from Superman's hair,3.3,6171,6.6
+The Mask,original,"Mask, The",1994,NA,6.4,21533,6.6
+The Mask,sequel,Son of the Mask,2005,a baby with the mask's powers,1.9,1785,6.6
+Troll,original,Troll,1986,NA,3.9,651,6.6
+Troll,sequel,Troll 2,1990,no trolls in it,1.8,1952,6.6
+Rocky,original,Rocky,1976,NA,7.8,22893,6.6
+Rocky,sequel,Rocky V,1990,Rocky loses all his money,4,7465,6.6

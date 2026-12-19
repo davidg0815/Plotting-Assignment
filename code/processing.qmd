@@ -35,7 +35,69 @@ options(scipen = 999)
 
 # Dependencies
 ```{r}
-# packages and setup here
+library(ggplot2movies) # for the movies dataset
+library(tibble) # for tribble()
+library(dplyr) # for %>%, filter(), pull(), left_join(), select(), mutate()
+library(assertr) # for verify(), assert()
+library(readr) # for write_csv()
+```
+
+# Films
+
+9 films and one infamous sequel of each are used. The sequels are chosen because they are known for their bad story-plots. The films are defined by title and year, because some titles occur more than once in "movies" (e.g., "Superman" four times). The titles are written exactly as in "movies", where a "The" at the start of a title is moved to the end (e.g., "Mask, The"). "story_flaw" describes the infamous story-plot element of each sequel and is used as a label in the good plot. The originals get NA.
+
+```{r}
+dat_films <- tribble(
+  ~title,                             ~year, ~franchise,   ~film_type, ~story_flaw,
+  "Jaws",                             1975,  "Jaws",       "original", NA,
+  "Jaws: The Revenge",                1987,  "Jaws",       "sequel",   "a shark seeks revenge",
+  "RoboCop",                          1987,  "RoboCop",    "original", NA,
+  "RoboCop 3",                        1993,  "RoboCop",    "sequel",   "RoboCop gets a jetpack",
+  "Batman",                           1989,  "Batman",     "original", NA,
+  "Batman & Robin",                   1997,  "Batman",     "sequel",   "Bat credit card and ice puns",
+  "Highlander",                       1986,  "Highlander", "original", NA,
+  "Highlander II: The Quickening",    1991,  "Highlander", "sequel",   "the immortals are suddenly aliens",
+  "Speed",                            1994,  "Speed",      "original", NA,
+  "Speed 2: Cruise Control",          1997,  "Speed",      "sequel",   "Speed on a slow cruise ship",
+  "Superman",                         1978,  "Superman",   "original", NA,
+  "Superman IV: The Quest for Peace", 1987,  "Superman",   "sequel",   "villain grown from Superman's hair",
+  "Mask, The",                        1994,  "The Mask",   "original", NA,
+  "Son of the Mask",                  2005,  "The Mask",   "sequel",   "a baby with the mask's powers",
+  "Troll",                            1986,  "Troll",      "original", NA,
+  "Troll 2",                          1990,  "Troll",      "sequel",   "no trolls in it",
+  "Rocky",                            1976,  "Rocky",      "original", NA,
+  "Rocky V",                          1990,  "Rocky",      "sequel",   "Rocky loses all his money"
+)
+```
+
+# Ratings
+
+"rating" and "votes" of the 18 films are added from "movies" by title and year. As reference for the good plot, the median rating of all films with at least 1,000 votes is added as "rating_reference" (6.6, n = 4,515). Ratings based on few votes are unreliable, therefore films with fewer votes are not part of the reference.
+
+```{r}
+# median rating of all films with at least 1,000 votes as reference for the good plot
+median_rating_reference <- movies %>%
+  filter(votes >= 1000) %>%
+  pull(rating) %>%
+  median()
+
+data_processed <- dat_films %>%
+  # add rating and votes from movies
+  left_join(movies, by = c("title", "year")) %>%
+  select(franchise, film_type, title, year, story_flaw, rating, votes) %>%
+  mutate(rating_reference = median_rating_reference) %>%
+  # check: each of the 18 films found exactly once in movies
+  verify(nrow(.) == 18) %>%
+  # check: no film without rating or votes
+  assert(not_na, rating, votes)
+```
+
+# Save processed data
+
+The processed data is saved as "study-sequels_stage-processed_data.csv" in "data/processed".
+
+```{r}
+write_csv(data_processed, "../data/processed/study-sequels_stage-processed_data.csv")
 ```
 
 # Codebook

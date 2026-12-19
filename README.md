@@ -89,7 +89,7 @@ There are two ways to document the variables, and you do not need both:
 CC BY 4.0 (see `LICENSE`).
 
 ## Suggested citation
-Gnaser, D. (2026). *Good plot, bad plot: IMDb ratings of films and their sequels*. https://github.com/davidg0815/REPOSITORY
+Gnaser, D. (2026). *Good plot, bad plot: IMDb ratings of films and their sequels*. https://github.com/davidg0815/Plotting-Assignment
 
 `CITATION.cff` holds this citation in a machine-readable format. On GitHub, it adds a *Cite this repository* button to the repository page (right-hand sidebar) that gives APA and BibTeX citations, and Zenodo reads it when archiving a release.
 
