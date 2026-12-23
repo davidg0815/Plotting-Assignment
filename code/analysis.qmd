@@ -36,7 +36,7 @@ options(scipen = 999)
 # Dependencies
 ```{r}
 library(readr) # for read_csv()
-library(dplyr) # for %>%, filter(), mutate(), select(), left_join()
+library(dplyr) # for %>%, filter(), mutate(), select(), left_join(), if_else()
 library(ggplot2) # for plotting
 library(stringr) # for str_c(), str_to_title()
 library(forcats) # for fct_reorder()
@@ -54,10 +54,9 @@ data_processed <- read_csv("../data/processed/study-sequels_stage-processed_data
 
 # A good plot about bad plots
 
-```{r}
-#| fig-width: 8
-#| fig-height: 7
+"dat_labels" contains one label per film series, created from "title" and "story_flaw" of the sequel. The labels are ordered by the rating of the sequel. In "dat_difference", the difference between sequel and original and the midpoint between both ratings are calculated per film series.
 
+```{r}
 # one label per film series: title and story flaw of the sequel
 dat_labels <- data_processed %>%
   filter(film_type == "sequel") %>%
@@ -76,6 +75,13 @@ dat_difference <- data_processed %>%
   mutate(difference = round_half_up(sequel - original, 1),
          midpoint = (original + sequel) / 2) %>%
   left_join(dat_labels, by = "franchise")
+```
+
+The good plot is saved as "plot_good.png" in "data/outputs/plots".
+
+```{r}
+#| fig-width: 8
+#| fig-height: 7
 
 plot_good <- ggplot(data = dat_plot, aes(x = rating, y = label_row, group = franchise)) +
   # reference line behind the lines and points
@@ -123,6 +129,119 @@ ggsave(plot = plot_good,
 This is a good plot about bad movie plots. It answers one question: how much lower were sequels with bad plots rated than their originals? Each film series has its own row, so the difference is the distance between two points on one common axis. The axis shows the full IMDb scale from 1 to 10, so the differences are not exaggerated by a zoomed axis. The points are labeled directly instead of with a legend, the labels run horizontally, and the colors also work for people with color vision deficiency. The title states the result, the numbers above the lines show where it comes from, and the caption names the data source, so the plot also works on its own.
 
 The plot does not claim more than the data show. The sequels were chosen because of their bad movie plots, so the plot says nothing about sequels in general. The title and subtitle state this selection, and the median of all films with at least 1,000 votes is shown as a reference. No mean with a confidence interval is shown, because the films are not a random sample. Instead, all data points are shown.
+
+# A bad plot about a bad plot
+
+In "dat_bad", the originals are set to phase 1 and the sequels to phase 3 of the x axis. "cohens_d" is calculated as the mean difference between original and sequel divided by the SD of the differences.
+
+```{r}
+dat_bad <- data_processed %>%
+  # position on the x axis: originals at phase 1, sequels at phase 3
+  mutate(phase = if_else(film_type == "original", 1, 3))
+
+# Cohen's d for the paired ratings: mean difference divided by the SD of the differences
+cohens_d <- mean(dat_difference$original - dat_difference$sequel) / sd(dat_difference$original -
+                                                                         dat_difference$sequel)
+```
+
+The bad plot is saved as "plot_bad.png" in "data/outputs/plots".
+
+```{r}
+#| fig-width: 4.5
+#| fig-height: 7
+
+plot_bad <- ggplot(data = dat_bad, aes(x = phase, y = rating, group = franchise)) +
+  geom_line() +
+  # red for the originals, green for the sequels: green looks like good
+  geom_point(aes(color = film_type), size = 3) +
+  # legend with Excel's default names
+  scale_color_manual(values = c(original = "firebrick", sequel = "forestgreen"),
+                     labels = c(original = "Series1", sequel = "Series2")) +
+  # upside-down y axis, with "#####" like in an Excel column that is too narrow
+  scale_y_reverse(breaks = c(2, 4, 6, 8),
+                  labels = c("#####", "#####", "#####", "#####")) +
+  # the three phases of the plan, phase 2 has no data
+  scale_x_continuous(breaks = 1:3,
+                     labels = c("Phase 1:\nCollect underpants", "Phase 2:\n?", "Phase 3:\nProfit")) +
+  # fixed limits, the larger number first because the y axis is upside down,
+  # and clip = "off", so that text can also be written outside the plot area
+  coord_cartesian(xlim = c(0.7, 3.3), ylim = c(8.2, 1.8), clip = "off") +
+  # effect size without any context
+  annotate(geom = "text",
+           x = 2,
+           y = 2.2,
+           label = str_c("d = ", round_half_up(cohens_d, 1)),
+           size = 7) +
+  # phase 1 of the gnomes crossed out by hand
+  annotate(geom = "segment",
+           x = 0.45,
+           xend = 1.73,
+           y = 9.03,
+           yend = 8.97,
+           color = "blue",
+           linewidth = 0.8) +
+  # the correction, written by hand
+  annotate(geom = "text",
+           x = 1,
+           y = 9.3,
+           label = "Make a hit movie",
+           color = "blue",
+           size = 6,
+           angle = 5,
+           family = "HersheyScript") +
+  # phase 3 of the gnomes crossed out by hand
+  annotate(geom = "segment",
+           x = 2.8,
+           xend = 3.2,
+           y = 9.03,
+           yend = 8.97,
+           color = "blue",
+           linewidth = 0.8) +
+  # the correction, written by hand
+  annotate(geom = "text",
+           x = 3,
+           y = 9.3,
+           label = "Sequel",
+           color = "blue",
+           size = 6,
+           angle = 5,
+           family = "HersheyScript") +
+  # numbers written over the ##### by hand
+  annotate(geom = "text",
+           x = 0.35,
+           y = c(2, 4, 6, 8),
+           label = c("2", "4", "6", "8"),
+           color = "blue",
+           size = 10,
+           angle = 12,
+           family = "HersheyScript") +
+  labs(title = "EVERY SEQUEL IS BETTER",
+       subtitle = "Our master plot in three phases",
+       caption = "Source: sequel ratings FINAL v2 (use this one).xlsx",
+       x = NULL,
+       y = "IMDb user rating",
+       color = NULL) +
+  theme_classic() +
+  # the three phases large, so that the plan is the first thing readers see
+  theme(axis.text.x = element_text(size = 14),
+        # legend at the bottom, like in Excel
+        legend.position = "bottom")
+
+plot_bad
+
+# save as png, tall and narrow: makes the lines look steeper
+ggsave(plot = plot_bad,
+       filename = "../data/outputs/plots/plot_bad.png",
+       width = 4.5,
+       height = 7,
+       units = "in",
+       dpi = 300)
+```
+
+This is a bad plot about a bad plot: the master plot of a film studio. The studio copied the plan of the underpants gnomes from South Park (if you know that meme?) and corrected it by hand, but phase 2 is still "?". The y axis is upside down, so all lines go up, although every sequel was rated lower than its original. The numbers on the y axis are hidden behind "#####", and only the handwritten numbers show that 2 is at the top. The tall and narrow format makes the lines look even steeper. The title claims that every sequel is better, which is the opposite of what the data show, and it generalizes from 9 sequels that were chosen because of their bad (movie) plots. The effect size of d = `r round_half_up(cohens_d, 1)` is correct, but without context it looks like a large improvement, although it shows how much worse the sequels were.
+
+The colors also frame the result: green for the sequels looks like good and red for the originals looks like bad, and people with red-green color vision deficiency cannot tell them apart. The legend only shows Excel's default names "Series1" and "Series2". The caption names an Excel file instead of the real data source, and the handwritten corrections make it look like the plot was fixed by hand. So nobody could check or reproduce it.
+
 
 # Session info
 ```{r}
