@@ -1,14 +1,26 @@
 # Good plot, bad plot: IMDb ratings of films and their sequels
 
 ## Overview
+
 Plotting assignment of the course R-Intermediate (Ian Hussey, University of Bern, HS 2026). One good and one bad plot are created from the same data. The good plot follows the principles of chapter 17 of the course book and Saloni Dattani's guide to data visualization. The bad plot shows the same data in a deliberately misleading way.
 
 The data are IMDb user ratings of nine films and one sequel of each. They are taken from the `movies` dataset of the R package ggplot2movies (Wickham, 2015, version 0.0.1, GPL-3), which contains 58,788 films released up to 2005. The ratings are therefore not current IMDb ratings.
 
+## Plots
+
+### A good plot about bad plots
+
+![](data/outputs/plots/plot_good.png)
+
+### A bad plot about a bad plot
+
+![](data/outputs/plots/plot_bad.png)
+
 The steps to reproduce the results are described under *Reproducibility*.
 
 ## Structure
-```
+
+```         
 code/                 # analysis and processing scripts (.qmd/.Rmd) and their rendered .html
 reports/              # thesis, manuscript, preprints, slides, etc.
 data/
@@ -32,11 +44,11 @@ This project was created with [psychdsish](https://github.com/ianhussey/psychdsi
 
 To check that the project still follows this standard, use any one of these options:
 
-- **RStudio:** with the project open, click *Addins > Validate psych-DS-ish project* in the toolbar. The results appear in the console and as a table in the Viewer pane.
+- **RStudio:** with the project open, click *Addins \> Validate psych-DS-ish project* in the toolbar. The results appear in the console and as a table in the Viewer pane.
 - **Report:** render `tools/project_validator.qmd`.
 - **R console:** from the project root, run:
 
-```r
+``` r
 # install.packages("remotes")
 # remotes::install_github("ianhussey/psychdsish")
 psychdsish::validator(".")
@@ -51,14 +63,16 @@ I used Claude (Anthropic) to discuss ideas for the plots, to explain functions f
 ## Reproducibility
 
 ### Workflow
+
 - No raw data file is stored in `data/raw/`. The raw data is the `movies` dataset of the R package ggplot2movies, which is loaded directly in `code/processing.qmd`.
 - `code/processing.qmd` reads the raw data and writes cleaned datasets to `data/processed/`. Rendering it also creates `code/processing.html`.
 - `code/analysis.qmd` reads the processed data and writes the good and the bad plot to `data/outputs/plots/`. Rendering it also creates `code/analysis.html`.
 
 ### Reproduce all results
+
 `_quarto.yml` lists the files to render and the order to render them in (processing before analysis). Render the whole project using any one of these options:
 
-- **RStudio:** open the `.Rproj` file, then click *Build > Render Project* in the Build pane (top right).
+- **RStudio:** open the `.Rproj` file, then click *Build \> Render Project* in the Build pane (top right).
 - **R console:** with the working directory set to the project root (automatic when the `.Rproj` file is open), run `quarto::quarto_render()`.
 - **Terminal:** from the project root, run `quarto render`.
 
@@ -67,10 +81,12 @@ Rendering stops at the first error, so analyses never run on stale or partially 
 Clicking *Render* in an individual `.qmd` file renders only that file. Use it while developing, but render the whole project before sharing results.
 
 ### Adding new files
+
 If you add another processing or analysis file (e.g., `code/processing_part_2.qmd`), add it to the `render:` list in `_quarto.yml` in the position it should run, otherwise it will not be rendered with the rest of the project.
 
 ## Codebooks
-Every data file in `data/processed/` should have a codebook (data dictionary) that describes each of its variables, named after the data file (e.g., `study-1_stage-processed_data.csv` -> `study-1_stage-processed_codebook.csv`). Data file names follow the [psych-DS](https://psych-ds.github.io/) convention: pairs of `key-value` separated by underscores, ending in `_data`.
+
+Every data file in `data/processed/` should have a codebook (data dictionary) that describes each of its variables, named after the data file (e.g., `study-1_stage-processed_data.csv` -\> `study-1_stage-processed_codebook.csv`). Data file names follow the [psych-DS](https://psych-ds.github.io/) convention: pairs of `key-value` separated by underscores, ending in `_data`.
 
 `code/processing.qmd` contains a chunk that creates the codebook from the processed data. It fills in each variable's type, number of missing values, and range or values, and marks the columns that only you can complete as "TO BE COMPLETED MANUALLY":
 
@@ -80,8 +96,8 @@ Every data file in `data/processed/` should have a codebook (data dictionary) th
 
 Open the .csv (e.g., in Excel), replace every placeholder, and save it as .csv. Re-rendering `code/processing.qmd` keeps your entries, adds new variables, and removes variables that are no longer in the data. `psychdsish::validator()` reports data files without a codebook, and codebooks that still contain placeholders.
 
-
 ### Codebook .csv or dataset_description.json?
+
 There are two ways to document the variables, and you do not need both:
 
 - **The codebook .csv (simpler).** Quick to fill in, readable in Excel, and all that `psychdsish::validator()` asks for.
@@ -90,9 +106,11 @@ There are two ways to document the variables, and you do not need both:
 **Using AI assistants:** an AI assistant can help draft descriptions, but only from information it can actually see. For example, ask it to read `code/processing.qmd` and describe how each variable was created. It cannot know what your items said or what your codes mean, and will guess convincingly if asked. Check every entry against your study materials (e.g., in `methods/`), and do not keep any description you cannot verify.
 
 ## License
+
 CC BY 4.0 (see `LICENSE`).
 
 ## Suggested citation
+
 Gnaser, D. (2026). *Good plot, bad plot: IMDb ratings of films and their sequels*. https://github.com/davidg0815/Plotting-Assignment
 
 `CITATION.cff` holds this citation in a machine-readable format. On GitHub, it adds a *Cite this repository* button to the repository page (right-hand sidebar) that gives APA and BibTeX citations, and Zenodo reads it when archiving a release.
@@ -109,7 +127,7 @@ Keep it consistent with the citation above. See https://citation-file-format.git
 
 After editing, check that the file is still valid. GitHub silently drops the *Cite this repository* button if it is not. From the project root, in the R console, run:
 
-```r
+``` r
 # install.packages("cffr")
 cffr::cff_validate("CITATION.cff")
 ```

@@ -12,7 +12,7 @@ title: "Good plot, bad plot: IMDb ratings of films and their sequels"
 authors:
   - family-names: "Gnaser"
     given-names: "David"
-date-released: "2026-12-19"
+date-released: "2026-12-23"
 license: CC-BY-4.0
 repository-code: "https://github.com/davidg0815/Plotting-Assignment"
 # doi: 10.5281/zenodo.0000000

@@ -1,0 +1,56 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Good plot, bad plot: IMDb ratings of films and their sequels",
+  "description": "IMDb user ratings of nine films and one sequel of each, from the movies dataset of the R package ggplot2movies",
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "franchise",
+      "description": "Film series of the original and its sequel",
+      "unitText": "none"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "film_type",
+      "description": "Position of the film in its series. Coding: original = first film of the series, sequel = infamous later film of the series",
+      "unitText": "none"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "title",
+      "description": "Title of the film as in movies, with a The at the start moved to the end (e.g., Mask, The)",
+      "unitText": "none"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "year",
+      "description": "Year of release",
+      "unitText": "year"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "story_flaw",
+      "description": "Infamous story element of the sequel, used as label in the good plot. NA for originals",
+      "unitText": "none"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "rating",
+      "description": "Average IMDb user rating of the film, from movies (ggplot2movies). Coding: 1 to 10, higher values = better rating",
+      "unitText": "points"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "votes",
+      "description": "Number of IMDb users who rated the film, from movies (ggplot2movies)",
+      "unitText": "users"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "rating_reference",
+      "description": "Median rating of all films in movies with at least 1,000 votes (n = 4,515), used as reference line in the good plot. Same value in all rows. Coding: 1 to 10, higher values = better rating",
+      "unitText": "points"
+    }
+  ]
+}

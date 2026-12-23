@@ -22,8 +22,6 @@ _cache/
 # Large data (use Git LFS or external storage)
 data/outputs/fitted_models/*
 !data/outputs/fitted_models/.gitkeep
-data/outputs/plots/*
-!data/outputs/plots/.gitkeep
 
 # OS-specific files
 .DS_Store
